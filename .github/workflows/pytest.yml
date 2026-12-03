@@ -26,12 +26,14 @@ jobs:
           pip install -r requirements.txt
       - name: Run Selenium tests
         run: |
-          mkdir -p reports
+          mkdir -p reports screenshots
           pytest -v --junitxml=reports/selenium-junit.xml
-      - name: Upload test report
+      - name: Upload test report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: selenium-test-report
-          path: reports/selenium-junit.xml
+          name: selenium-test-evidence
+          path: |
+            reports/selenium-junit.xml
+            screenshots/
           if-no-files-found: ignore
